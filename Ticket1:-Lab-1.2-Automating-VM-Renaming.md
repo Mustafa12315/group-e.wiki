@@ -39,7 +39,9 @@
 * The hostname is stored in /etc/hostname and is displayed using "hostname"
 
 1.4 What error message would you see if the SSH service is not running on a target VM? How would you diagnose and resolve it?
-* If the ssh isn't runni
+* If the ssh isn't running we see a message that says "SSH: CONNECT TO HOST <IP> PORT 22:CONNECTION REFUSED"
+* To resolve this we can use "sudo systemctl status ssh" to check the status and to either start or enable the ssh if required with "sudo systemctl start/enable ssh"
+* And if its not installed we install it using "sudo apt install openssh-server"
 
 Q1.5: Why is it necessary to update /etc/hosts after updating hostnames:
 
