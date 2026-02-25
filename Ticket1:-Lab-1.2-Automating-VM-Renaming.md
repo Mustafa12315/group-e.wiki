@@ -1,4 +1,4 @@
-* **Lab 1.2**
+# # **Lab 1.2**
 1. Verified SSH connections:
 * To connect to the VMs we use the ssh (hostname)@(ip-address) and input the password of the VMs
 
@@ -25,7 +25,7 @@
 
 <img width="436" height="155" alt="image" src="https://github.com/user-attachments/assets/abf365af-3698-4765-95e2-c97f5f2fa1f1" />
 
-
+# # QUESTIONS
 
 
 
