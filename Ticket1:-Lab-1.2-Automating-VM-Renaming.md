@@ -3,3 +3,5 @@ Verified SSH connections:
 
 <img width="573" height="534" alt="image" src="https://github.com/user-attachments/assets/843f4f62-34ac-4fa3-b956-7cf20ee0920a" />
 <img width="515" height="488" alt="image" src="https://github.com/user-attachments/assets/952f0d33-7850-4788-9a11-3e211a8c78c0" />
+<img width="714" height="768" alt="image" src="https://github.com/user-attachments/assets/e0389db0-1a52-427f-9e29-39a02f0f2160" />
+<img width="720" height="843" alt="image" src="https://github.com/user-attachments/assets/7494ae41-817b-44c3-85bb-5802d71468f4" />
