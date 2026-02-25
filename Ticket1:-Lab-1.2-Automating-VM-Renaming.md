@@ -43,11 +43,10 @@
 * To resolve this we can use "sudo systemctl status ssh" to check the status and to either start or enable the ssh if required with "sudo systemctl start/enable ssh"
 * And if its not installed we install it using "sudo apt install openssh-server"
 
-Q1.5: Why is it necessary to update /etc/hosts after updating hostnames:
-
+1.5: Why is it necessary to update /etc/hosts after updating hostnames? What could break if you skip this step?
 * /etc/hosts must be updated so the new hostname correctly maps to the system’s IP address. If skipped, you may get hostname resolution errors (e.g., sudo: unable to resolve host) and some services or scripts may fail.
 
-Q1.7
+1.7 The script uses -euo pipefail at the top. Explain what each flag (-e, -u, -o pipefail) does and why using them is considered good practice?
 * -e: Exit if a command fails.
 
 * -u: Error on unset variables.
@@ -55,7 +54,7 @@ Q1.7
 * -o pipefail: Fail if any command in a pipeline fails.
  This makes scripts safer and prevents hidden errors.
 
-Q1.8
+1.8 What security concern arises from storing a plaintext password in a Bash script? Suggest two alternative, more secure approaches.
 Plaintext passwords in scripts can be read by anyone with file access, creating a security risk.
 Two safer alternatives:
 * SSH key-based authentication
