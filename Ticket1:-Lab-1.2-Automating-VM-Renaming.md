@@ -7,3 +7,7 @@
 <img width="720" height="843" alt="image" src="https://github.com/user-attachments/assets/7494ae41-817b-44c3-85bb-5802d71468f4" />
 
 2. Manually rename VM1 to understand the hostname configuration process:
+
+3.Update local hostname resolution by configuring /etc/hosts.
+<img width="438" height="294" alt="image" src="https://github.com/user-attachments/assets/9b7316da-35a8-4e10-b8c3-82ed25fbc784" />
+
