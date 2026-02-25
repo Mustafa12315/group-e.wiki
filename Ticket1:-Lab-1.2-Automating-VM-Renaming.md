@@ -36,8 +36,9 @@
 * Transient is a temporary hostname which is often assigned by the DHCP and is lost after a reboot.
 
 
-Why is it necessary to update /etc/hosts after updating hostnames:
-*/etc/hosts must be updated so the new hostname correctly maps to the system’s IP address. If skipped, you may get hostname resolution errors (e.g., sudo: unable to resolve host) and some services or scripts may fail.
+Q1.5: Why is it necessary to update /etc/hosts after updating hostnames:
+
+/etc/hosts must be updated so the new hostname correctly maps to the system’s IP address. If skipped, you may get hostname resolution errors (e.g., sudo: unable to resolve host) and some services or scripts may fail.
 
 Q1.7
 -e: Exit if a command fails.
