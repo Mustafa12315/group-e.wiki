@@ -26,6 +26,13 @@
 <img width="436" height="155" alt="image" src="https://github.com/user-attachments/assets/abf365af-3698-4765-95e2-c97f5f2fa1f1" />
 
 # # QUESTIONS
+1.1 What is a hostname? Why must it be unique?
+* Hostname is the name which is assigned to a vm or a computer.
+* It must be unique in each network to indentify systems during ssh connections, and so that user and systems can communicate. 
+* They are used in logs and monitoring tools.
 
+1.2 What is the difference between Static vs Transient Hostname in Linux systemd?
+* Static hostname is permanently stored in the /etc/hostname, it is set using "hostnamectl set-hostname new-name" and persists after reboot
+* Transient is a temporary hostname which is often assigned by the DHCP and is lost after a reboot.
 
 
