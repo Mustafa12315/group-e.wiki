@@ -48,14 +48,12 @@
 
 1.7 The script uses -euo pipefail at the top. Explain what each flag (-e, -u, -o pipefail) does and why using them is considered good practice?
 * -e: Exit if a command fails.
-
 * -u: Error on unset variables.
-
 * -o pipefail: Fail if any command in a pipeline fails.
  This makes scripts safer and prevents hidden errors.
 
 1.8 What security concern arises from storing a plaintext password in a Bash script? Suggest two alternative, more secure approaches.
-Plaintext passwords in scripts can be read by anyone with file access, creating a security risk.
+* Plaintext passwords in scripts can be read by anyone with file access, creating a security risk.
 Two safer alternatives:
 * SSH key-based authentication
 * Using a secure credential/secret manager or protected environment variables
