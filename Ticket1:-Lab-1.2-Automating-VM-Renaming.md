@@ -19,4 +19,7 @@
 * Done so we can ping without using entire IP
 * Always backup /etc/hosts file
 <img width="438" height="294" alt="image" src="https://github.com/user-attachments/assets/9b7316da-35a8-4e10-b8c3-82ed25fbc784" />
+<img width="563" height="388" alt="image" src="https://github.com/user-attachments/assets/d52a9ae5-5ee3-4288-a1f2-aec302e175dd" />
+<img width="563" height="388" alt="image" src="https://github.com/user-attachments/assets/d52a9ae5-5ee3-4288-a1f2-aec302e175dd" />
+
 
