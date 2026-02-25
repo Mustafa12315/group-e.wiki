@@ -11,6 +11,9 @@
 <img width="532" height="155" alt="image" src="https://github.com/user-attachments/assets/db491515-9ed5-45ec-a1e4-6686dc46b73e" />
 <img width="545" height="198" alt="image" src="https://github.com/user-attachments/assets/48eb7185-094d-4b1d-b0fb-0946c7f22bb8" />
 <img width="584" height="148" alt="image" src="https://github.com/user-attachments/assets/298ee4f8-4e7c-4cb4-9ded-2e5dffd1fe34" />
+
 3.Update local hostname resolution by configuring /etc/hosts.
+-Done so we can ping without using entire IP
+-Always backup /etc/hosts file
 <img width="438" height="294" alt="image" src="https://github.com/user-attachments/assets/9b7316da-35a8-4e10-b8c3-82ed25fbc784" />
 
