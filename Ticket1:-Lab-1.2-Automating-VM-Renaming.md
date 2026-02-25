@@ -8,6 +8,8 @@
 <img width="720" height="843" alt="image" src="https://github.com/user-attachments/assets/7494ae41-817b-44c3-85bb-5802d71468f4" />
 
 2. Manually rename VM1 to understand the hostname configuration process:
+* After connecting to the VM, we cacn check the hostname of the VM using the "hostname", As shown below.
+* And to rename the hostname we use " sudo hostnamectl set-hostname mgmt-a"
 <img width="581" height="345" alt="image" src="https://github.com/user-attachments/assets/04133d7b-9ac1-4fe9-b55e-7a74dc1315ca" />
 <img width="532" height="155" alt="image" src="https://github.com/user-attachments/assets/db491515-9ed5-45ec-a1e4-6686dc46b73e" />
 <img width="545" height="198" alt="image" src="https://github.com/user-attachments/assets/48eb7185-094d-4b1d-b0fb-0946c7f22bb8" />
