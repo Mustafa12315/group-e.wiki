@@ -35,24 +35,27 @@
 * Static hostname is permanently stored in the /etc/hostname, it is set using "hostnamectl set-hostname new-name" and persists after reboot
 * Transient is a temporary hostname which is often assigned by the DHCP and is lost after a reboot.
 
+1.3 Which configuration file stores the system hostname and what command can be used to display the current hostname without any arguments?
+* The hostname is stored in /etc/hostname and is displayed using "hostname"
+
+1.4 What error message would you see if the SSH service is not running on a target VM? How would you diagnose and resolve it?
+* If the ssh isn't runni
 
 Q1.5: Why is it necessary to update /etc/hosts after updating hostnames:
 
-/etc/hosts must be updated so the new hostname correctly maps to the system’s IP address. If skipped, you may get hostname resolution errors (e.g., sudo: unable to resolve host) and some services or scripts may fail.
+* /etc/hosts must be updated so the new hostname correctly maps to the system’s IP address. If skipped, you may get hostname resolution errors (e.g., sudo: unable to resolve host) and some services or scripts may fail.
 
 Q1.7
--e: Exit if a command fails.
+* -e: Exit if a command fails.
 
--u: Error on unset variables.
+* -u: Error on unset variables.
 
--o pipefail: Fail if any command in a pipeline fails.
-This makes scripts safer and prevents hidden errors.
+* -o pipefail: Fail if any command in a pipeline fails.
+ This makes scripts safer and prevents hidden errors.
 
 Q1.8
 Plaintext passwords in scripts can be read by anyone with file access, creating a security risk.
 Two safer alternatives:
-
-SSH key-based authentication
-
-Using a secure credential/secret manager or protected environment variables
+* SSH key-based authentication
+* Using a secure credential/secret manager or protected environment variables
 
