@@ -81,8 +81,9 @@ Run the Puppet agent again and confirm Puppet restores the correct permissions.
 
 ### 7. Refactor with a Common Class
 Create a common module:
-class common {
-  include sudo
-  include motd
-}
+
+<img width="766" height="94" alt="image" src="https://github.com/user-attachments/assets/374b5223-018d-4a96-9465-8ffb0d659bff" />
+
 Update site.pp so nodes include common instead of repeating modules.
+
+<img width="336" height="307" alt="image" src="https://github.com/user-attachments/assets/2825a473-f87e-4532-992b-9061ad13efae" />
