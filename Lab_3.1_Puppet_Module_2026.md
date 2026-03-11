@@ -62,6 +62,10 @@ Verify /etc/motd differs per node.
 <img width="728" height="246" alt="image" src="https://github.com/user-attachments/assets/aa578e65-11c0-4b56-b9f0-b343ac05b174" />
 <img width="943" height="248" alt="image" src="https://github.com/user-attachments/assets/360df9d1-6041-4545-98ba-091063e0275c" />
 <img width="907" height="288" alt="image" src="https://github.com/user-attachments/assets/f5971278-233a-41cf-a603-db73af318aab" />
+<img width="566" height="69" alt="image" src="https://github.com/user-attachments/assets/449de274-0d83-4295-b541-18bcd6b055bc" />
+<img width="617" height="379" alt="image" src="https://github.com/user-attachments/assets/aaa45eb1-2908-4fec-a0fc-500c9f984a62" />
+<img width="564" height="273" alt="image" src="https://github.com/user-attachments/assets/257c6e22-3a80-4796-886d-4717e7e3e0c9" />
+<img width="433" height="200" alt="image" src="https://github.com/user-attachments/assets/41566db5-c96a-4291-9b8b-884fdf1ba461" />
 
 <img width="738" height="267" alt="image" src="https://github.com/user-attachments/assets/4521abbf-4ace-40af-9f4b-09a1fa0f2d1d" />
 
@@ -69,6 +73,11 @@ Verify /etc/motd differs per node.
 On db-x intentionally break the configuration:
 sudo chmod 0777 /etc/sudoers
 Run the Puppet agent again and confirm Puppet restores the correct permissions.
+<img width="395" height="89" alt="image" src="https://github.com/user-attachments/assets/77715f0c-ddc9-42d8-adcd-c866eb70bb72" />
+<img width="503" height="181" alt="image" src="https://github.com/user-attachments/assets/31472e7f-303c-470e-87c0-e6c6fd13133f" />
+<img width="556" height="187" alt="image" src="https://github.com/user-attachments/assets/be7da062-27b7-45f4-b442-871a28957bd7" />
+<img width="721" height="388" alt="image" src="https://github.com/user-attachments/assets/ca357cd3-ed7a-47bb-9a24-7e6a6ea9d744" />
+<img width="430" height="85" alt="image" src="https://github.com/user-attachments/assets/5bc65d72-67d7-444e-a410-b5395f664331" />
 
 ### 7. Refactor with a Common Class
 Create a common module:
