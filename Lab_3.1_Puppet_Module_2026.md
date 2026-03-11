@@ -87,3 +87,20 @@ Create a common module:
 Update site.pp so nodes include common instead of repeating modules.
 
 <img width="336" height="307" alt="image" src="https://github.com/user-attachments/assets/2825a473-f87e-4532-992b-9061ad13efae" />
+
+-Running agent again to confirm
+<img width="561" height="257" alt="image" src="https://github.com/user-attachments/assets/12fba2fc-6af7-475e-aca8-d242df2e5fe5" />
+-Class common must be created in this directory:
+<img width="616" height="20" alt="image" src="https://github.com/user-attachments/assets/729a85d7-45e7-4e8f-b236-6ccbdaa9071d" />
+
+Originally to add new modules e.g (include ntp) we would have to edit all nodes (4) now we only have to edit one file (/modules/common/manifests/init.pp) and include in the common class
+
+The node default block is a fallback.
+Puppet uses it only if a node does not match any other named node definition.
+
+What is the risk of automatically applying the default node block to every unknown node? How to mitigate it in production?
+
+Risk:
+Unknown or unauthorized nodes could automatically receive configuration intended only for approved nodes, creating security and stability problems.
+Mitigation:
+Disable autosigning, require manual certificate approval, or avoid applying the default node configuration automatically by keeping node default minimal or empty.
