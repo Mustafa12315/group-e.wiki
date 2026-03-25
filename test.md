@@ -1,5 +1,5 @@
-stick to this format # Lab 1.2
-1. Verified SSH connections
+# Lab 1.2
+### 1. Verified SSH connections
 To connect to the VMs we use ssh (hostname)@(ip-address) and input the password of the VMs
 <img width="573" height="534" src="https://github.com/user-attachments/assets/843f4f62-34ac-4fa3-b956-7cf20ee0920a" />
 
@@ -17,7 +17,7 @@ Successful SSH connection.
 
 Active terminal session on VM.
 
-2. Manually rename VM1
+### 2. Manually rename VM1
 
 After connecting to the VM, we can check the hostname using hostname.
 To rename the hostname we use sudo hostnamectl set-hostname mgmt-a
@@ -38,7 +38,7 @@ Applying the new hostname.
 
 Verifying the hostname has been updated.
 
-3. Update local hostname resolution by configuring /etc/hosts
+### 3. Update local hostname resolution by configuring /etc/hosts
 
 Done so we can ping without using the full IP.
 Always backup /etc/hosts before editing.
@@ -51,7 +51,7 @@ Backing up the hosts file.
 
 Editing /etc/hosts to map hostname to IP.
 
-4. Script
+### 4. Script
 <img width="436" height="155" src="https://github.com/user-attachments/assets/abf365af-3698-4765-95e2-c97f5f2fa1f1" />
 
 Bash script used for automation.
