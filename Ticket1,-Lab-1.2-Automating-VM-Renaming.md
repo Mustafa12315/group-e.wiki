@@ -1,4 +1,6 @@
 # # **Lab 1.2**
+
+### Refers to Ticket #10: https://request.op-bit.nz/Ticket/Display.html?id=5
 1. Verified SSH connections:
 * To connect to the VMs we use the ssh (hostname)@(ip-address) and input the password of the VMs
 
