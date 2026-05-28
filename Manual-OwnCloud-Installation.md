@@ -76,8 +76,16 @@ Ubuntu_22.04/Release.key \
 <img width="478" height="80" alt="image" src="https://github.com/user-attachments/assets/09fa6294-df95-4e0d-85a8-b95f9ca370a5" />
 
 ## Task 10 - Open OwnCloud and complete the wizard
-<img width="439" height="1376" alt="image" src="https://github.com/user-attachments/assets/c161f3b4-7a9c-4eb1-91c3-009e98253d71" />
+<img width="557" height="1356" alt="image" src="https://github.com/user-attachments/assets/2f8dfa5b-4f0c-41ea-ace7-2eb32dda5328" />
+<img width="1074" height="399" alt="image" src="https://github.com/user-attachments/assets/66bf8f6a-0f43-45bb-9c30-cdcbfedf57e7" />
 
 ## Task 11 -  Check the installation using OwnCloud’s command-line tool
+<img width="514" height="146" alt="image" src="https://github.com/user-attachments/assets/351b1e9b-13a6-4f3d-92d9-331e77126179" />
 
+### Set trusted domains 
+<img width="630" height="103" alt="image" src="https://github.com/user-attachments/assets/0caaa7f9-a075-4128-86a4-15d8e1e5138b" />
+<img width="630" height="103" alt="image" src="https://github.com/user-attachments/assets/0caaa7f9-a075-4128-86a4-15d8e1e5138b" />
 
+## Task 12 - Verify the installation works end-to-end
+<img width="674" height="149" alt="image" src="https://github.com/user-attachments/assets/aa7f9a51-f228-4fd1-853c-f7b6d8377f88" />
+<img width="674" height="149" alt="image" src="https://github.com/user-attachments/assets/aa7f9a51-f228-4fd1-853c-f7b6d8377f88" />
