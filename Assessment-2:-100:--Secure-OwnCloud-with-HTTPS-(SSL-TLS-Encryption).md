@@ -5,7 +5,7 @@ http://owncloud-e.op-bit.nz
 and the browser displayed [Not secure warning]:
 <img width="612" height="33" alt="image" src="https://github.com/user-attachments/assets/1107ff9f-a8da-4d0d-8296-cbeee3cec7f5" />
 
-## Step 2: Install Cetbot:
+## Step 2: Install Certbot:
 To obtain a trusted SSL certificate, Certbot was installed using Snap.
 
 * First verify snap:
@@ -21,7 +21,7 @@ To obtain a trusted SSL certificate, Certbot was installed using Snap.
 <img width="440" height="36" alt="image" src="https://github.com/user-attachments/assets/f8f7ac89-c9d9-415e-9f6a-bd9de53868e8" />
 
 ## Step 3: Request SSL Certificate:
-* Run Certbot with Apache integeration:
+* Run Certbot with Apache integration:
 <img width="828" height="299" alt="image" src="https://github.com/user-attachments/assets/3cd98200-11ea-4991-8bf3-a5491fa299e0" />
 
 * Certificate Information
@@ -33,16 +33,15 @@ To obtain a trusted SSL certificate, Certbot was installed using Snap.
 * To verify it was moved to https:
 <img width="508" height="113" alt="image" src="https://github.com/user-attachments/assets/65558905-9054-4f16-a278-06cc5f6c8971" />
 
-* To verify the ssl:
+* To verify the SSL:
 <img width="555" height="171" alt="image" src="https://github.com/user-attachments/assets/848ed1f1-71e8-4c93-adbd-a6e8d683eb6f" />
 
 ## Step 4 Enable HSTS Header:
-To improve the security and prevent downgrade attacks, HTTP 
+To improve security and prevent downgrade attacks, the HTTP Strict Transport Security (HSTS) header was enabled in the Apache SSL configuration.
 
 `` 
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 ``
-was added in:
 <img width="671" height="485" alt="image" src="https://github.com/user-attachments/assets/146ea5e1-d8b0-4fc8-bdab-9fdebe7b7b4c" />
 And was confirmed in:
 <img width="500" height="189" alt="image" src="https://github.com/user-attachments/assets/076d05ce-3581-4d28-9b1f-965cf3fe9ac9" />
