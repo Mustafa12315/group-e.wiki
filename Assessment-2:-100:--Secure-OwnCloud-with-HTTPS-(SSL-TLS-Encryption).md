@@ -60,3 +60,5 @@ Before doing it the SSL protocol was:
  And Now it has been changed to :
 <img width="525" height="42" alt="image" src="https://github.com/user-attachments/assets/6ce17d7f-902b-47c4-8d46-dc1a70b87033" />
 
+* Testing that if it has been completely diabled:
+<img width="929" height="706" alt="image" src="https://github.com/user-attachments/assets/3d62651f-6fce-4e57-a0ef-f30288cd8944" />
