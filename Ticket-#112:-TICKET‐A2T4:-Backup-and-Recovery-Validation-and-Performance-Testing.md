@@ -9,23 +9,38 @@
 
 ****Mariadb****
 
-### Verified recent backups exist:
-<img width="568" height="87" alt="image" src="https://github.com/user-attachments/assets/51ddf5cf-020c-42ba-9010-acbb0722839b" />
 
-<img width="741" height="84" alt="image" src="https://github.com/user-attachments/assets/621f9c98-6c83-4d6e-b2ab-0b8d73dc4111" />
-
-## Host Configuration (etc)
+## Host Configuration (etc/puppet)
 ### Scope:
 
 ### Pre-Conditions
-<img width="564" height="auto" alt="image" src="https://github.com/user-attachments/assets/f8a5cbbc-dd3e-4bd7-ac44-3dab77e3d0c7" />
+<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/b5c0df96-7e1a-4b87-8984-3f22f2cdf672" />
+
+
+<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/92ae2bd1-87e6-4911-941d-e92ca06191e9" />
 
 
 ### Inject failure:
-
+Failure is assumed, not executed.
+No real system disruption is actually performed to preserve /etc.
 ### Detect
 
 ### Recover
+<img width="1418" height="722" alt="image" src="https://github.com/user-attachments/assets/be153391-44af-428f-854d-09a744cfa8ff" />
+<img width="1418" height="722" alt="image" src="https://github.com/user-attachments/assets/be153391-44af-428f-854d-09a744cfa8ff" />
+
+- T-start: 2:50PM 02/06/26
+<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/f636a978-cdbd-4e6d-812f-b3fac5c395c1" />
+
+<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/0cc34aee-d156-45ce-abc0-e2f28c00cafc" />
+
+
+
+<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/fa1233cd-384e-41b9-b9a9-b7f41e719462" />
+
+
+
+T.done= 4:47PM
 
 ### Measure
 
