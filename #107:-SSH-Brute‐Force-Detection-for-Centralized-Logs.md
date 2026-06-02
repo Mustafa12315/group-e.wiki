@@ -17,7 +17,7 @@ The Nagios dashboard shows that all monitored hosts and services are currently o
 
 This shows that Nagios monitors infrastructure availability and service health. However,  with that being said, Nagios also demonstrates the identified security monitoring gap because Nagios only verifies that SSH services are running and reachable. It does not analyse authentication logs or detect repeated failed login attempts from malicious source IP addresses. As a result, SSH brute-force attacks could occur without generating any alerts, creating a security visibility issue identified during the security audit.
 
-### Verification of syslog service
+### Verification of rsyslog service
 <img width="1093" height="324" alt="image" src="https://github.com/user-attachments/assets/147b1125-c40d-401a-a4b8-6912cc2d8c7a" />
 
 The Rsyslog was verified on the management server. The service was found to be active and running successfully.
@@ -49,7 +49,7 @@ The output confirmed the presence of separate directories for each monitored hos
 /var/log/remote/db-e
 ``
 
- And along with these giving some attention to the output we can see it has given us some SSH-related log because the brute-force detection plugin will analyse authentication failures recorded by the SSH daemon.
+The directory listing also confirmed the presence of SSH authentication logs on all managed hosts, which are required by the brute-force detection plugin.
 The following SSH auth files were identified:
 
 ``
@@ -88,7 +88,7 @@ The log showed failed password events from the same source IP address:
 
 `4.237.203.105`
 
-This confirmed that brute-force style activity could be detected from the SSH logs.
+This confirmed that brute-force style activity could be detected from the SSH logs. The successful identification of repeated failed authentication events confirmed that the centralised logging infrastructure provides sufficient information for automated brute-force detection and correlation across multiple hosts.
 
 
 ## Step 4 : Design Detection and Threshold Selection
@@ -168,15 +168,82 @@ Example:
 ``
 
 Total:
-
 ``
 15 failures
 ``
 
 Result:
-
 ``
 CRITICAL
 ``
 
 This ensures low-rate distributed attacks are still detected.
+
+
+Status | Condition | Exit Code
+-- | -- | --
+OK | Below warning threshold | 0
+WARNING | 8 or more failures | 1
+CRITICAL | 15 or more failures | 2
+UNKNOWN | Plugin cannot complete check | 3
+
+The detection logic was designed to identify suspicious SSH authentication activity while minimising false positives. A 5-minute evaluation window, combined with warning and critical thresholds of 8 and 15 failed login attempts respectively, provides an effective balance between sensitivity and operational practicality. Aggregating failures across multiple hosts ensures distributed attacks are detected as a single incident.
+
+## Step 5: Create Custom Nagios Plugin
+The SSH brute-force detection solution was implemented as a custom Nagios plugin written in Bash. Bash was selected because it is lightweight, available by default on Linux systems, and meets the assignment requirement of using standard Unix tools.
+
+The plugin was created within the Nagios plugins directory:
+<img width="846" height="819" alt="image" src="https://github.com/user-attachments/assets/cd0e86ce-cacb-4269-9c40-f7e928d25e3b" />
+<img width="739" height="264" alt="image" src="https://github.com/user-attachments/assets/18eef826-3d95-4faf-8f2c-141c600a105e" />
+
+The plugin performs the following actions:
+* Reads SSH authentication logs from the centralised log repository.
+* Searches for failed authentication events.
+* Extracts source IP addresses from log entries.
+* Aggregates failed login attempts by source IP.
+* Counts failures across all monitored hosts.
+* Compares the total against predefined warning and critical thresholds.
+* Returns the appropriate Nagios status code.
+
+### Assign Plugin Permissions:
+<img width="578" height="20" alt="image" src="https://github.com/user-attachments/assets/9376b9cd-0ab5-4ada-8f12-15f933bb5e4d" />
+Verify:
+<img width="631" height="36" alt="image" src="https://github.com/user-attachments/assets/c5fec9ec-43ac-47d9-a275-029182bd495b" />
+The output confirmed that the plugin had executable permissions. This step is required because Nagios can only execute monitoring plugins that have execute permissions assigned.
+
+### Plugin Test:
+Before integrating the plugin with Nagios, an initial manual test was performed to verify that the plugin could successfully analyse the centralised SSH authentication logs and return the appropriate Nagios status code.
+<img width="593" height="37" alt="image" src="https://github.com/user-attachments/assets/7ef0addb-adeb-4ddc-aa3f-264540b058e3" />
+
+The plugin executed successfully and analysed the centralised SSH authentication logs stored on the management server.
+The plugin successfully:
+* Read authentication logs from multiple hosts.
+* Extracted the source IP address.
+* Counted repeated failed login attempts.
+* Aggregated authentication failures across multiple hosts.
+* Compared the result against the configured thresholds.
+* Returned the appropriate Nagios status code
+
+## Step 6: Integrate the Plugin with Nagios
+### Add Command Definition
+<img width="446" height="16" alt="image" src="https://github.com/user-attachments/assets/221d9676-cf28-41d4-a513-4322ae98973b" />
+<img width="820" height="175" alt="image" src="https://github.com/user-attachments/assets/d5400de9-d94b-4823-97a3-9d1df933cdf8" />
+
+### Create Service Definition:
+<img width="473" height="424" alt="image" src="https://github.com/user-attachments/assets/e60ceebc-758c-497a-882f-c132f2520190" />
+
+### Validate Nagios
+After creating the custom command and service definitions, the Nagios configuration was validated before applying the changes.
+
+``
+sudo nagios4 -v /etc/nagios4/nagios.cfg
+``
+
+<img width="559" height="401" alt="image" src="https://github.com/user-attachments/assets/7280588e-872e-4674-ac2a-57c66479f893" />
+Nagios was executed in verification mode to perform a pre-flight configuration check. This process validates all configuration files and object definitions before restarting the monitoring service.
+
+### Restart Nagios Service
+<img width="1500" height="438" alt="image" src="https://github.com/user-attachments/assets/bfe2967e-6b32-4264-801a-aacf5c942d98" />
+Following successful configuration validation, the Nagios monitoring service was restarted to load the new SSH brute-force detection plugin. The service restarted successfully and returned to an active running state, confirming that the updated monitoring configuration had been applied.
+
+<img width="1407" height="67" alt="image" src="https://github.com/user-attachments/assets/14834c30-8e55-4a57-a922-639e05f4b551" />
