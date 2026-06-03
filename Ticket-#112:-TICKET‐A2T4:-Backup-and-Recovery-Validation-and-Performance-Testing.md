@@ -1,14 +1,3 @@
-## Original RPO & RTO targets
-****Host config (/etc):****
-- RPO: 6hr
-- RTO: 30min
-
-****Owncloud (/var/www/owncloud):**** 
-- RPO: 6hr
-- RTO: 30 min
-
-****Mariadb****
-
 
 ## Host Configuration (etc/puppet)
 ### Scope:
