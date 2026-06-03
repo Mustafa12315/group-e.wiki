@@ -1,3 +1,4 @@
+Refers to ticket: https://request.op-bit.nz/Ticket/Display.html?id=118&results=535be7d4e3d94c78b448be53a8a7d4d4
 ## Problem
 Logged in to the server to find that the nagios service was down and couldn't be recovered by applying puppet config.
 
