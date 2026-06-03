@@ -1,4 +1,4 @@
-# Reference : [107: SSH Brute-Force Detection for Centralized Logs](https://request.op-bit.nz/Ticket/Display.html?id=107&results=2f192a409f0b750c13e15fb04feaa9ff)
+# Reference : https://request.op-bit.nz/Ticket/Display.html?id=107
 
 The existing monitoring environment used Nagios and Prometheus to monitor host availability, service health and performance metrics. However, no mechanism existed to detect SSH brute-force attacks against managed hosts.
 
