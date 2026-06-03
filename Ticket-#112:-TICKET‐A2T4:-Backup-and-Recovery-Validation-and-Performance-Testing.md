@@ -1,3 +1,17 @@
+## 1.1 Puppet Configuration (/etc/puppet)
+Backups of the Puppet configuration directory (/etc/puppet) reside on backup-e under /home/backup/mgmt-e/mgmt-nagios/, produced nightly via a scheduled rsync job that runs as backupuser. The job pulls the directory tree from mgmt-e to the backup server over SSH using key-based authentication. During this drill it was discovered that the backup job was being invoked without the correct user context, causing files with restricted permissions to be silently omitted. Restoration is performed by rsyncing the dated snapshot directory from backup-e back to a staging path on mgmt-e (/var/tmp/restore), then reviewing the diff against the live tree before promoting to /etc.
+
+## 1.2 Nagios (/etc/nagios4)
+The Nagios configuration backup follows the same architecture as Puppet — nightly rsync from mgmt-e to backup-e:/home/backup/mgmt-e/mgmt-nagios/ running as backupuser. The most recent snapshot at time of drill was approximately 17 hours old, predating the drill by nearly three hours beyond the 6-hour RPO target. Restoration involves copying the snapshot back to mgmt-e via rsync and diffing against the live /etc/nagios4 tree to confirm completeness before cutover. The same missing-file issue observed in the Puppet drill was present here, caused by the same incorrect user context during backup execution.
+
+## 1.3 MariaDB — Full Server Dump
+MariaDB is backed up via a full server-level mysqldump, stored on backup-e. This produces a monolithic SQL file covering all databases including system schemas (mysql, information_schema, performance_schema). Restoration involves copying the dump file to mgmt-e and importing via the mysql client. Because the dump includes system schemas, direct import into production requires care to avoid overwriting system state; the recommended restoration path for any single application database is to import into a named staging schema (e.g. restore_test) and validate data integrity before promoting. During this drill the import succeeded within target RTO but application-level validation was inconclusive because the dump format prevented direct comparison at schema level.
+
+## 1.4 MariaDB — OwnCloud Database
+The OwnCloud database backup is a targeted mysqldump of the owncloud schema only, stored alongside the full dump on backup-e. This is the preferred unit of restoration for OwnCloud-specific recovery scenarios. The backup file was copied from backup-e to mgmt-e using rsync over SSH, then imported into a restore_test schema. Data integrity was confirmed by querying the oc_users table and comparing row counts against the pre-failure reference screenshot. RPO was measured at 20 minutes, indicating a near-continuous or high-frequency backup schedule for this dataset.
+
+## 1.5 OwnCloud User Data
+OwnCloud user files (stored under the OwnCloud data directory) are backed up via rsync to backup-e on a nightly schedule. The measured RPO of 13 hours indicates the most recent snapshot was produced roughly mid-way through the previous day. Restoration is performed by rsyncing the snapshot directory back to mgmt-e. No service restart or application-level verification step was recorded in this drill; this is noted as a gap. The 13-hour RPO breaches the 6-hour target and represents the most significant RPO failure observed across all drills.
 
 # Host Configuration 
 
@@ -5,10 +19,10 @@
 ### Scope:
 
 ### Pre-Conditions
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/b5c0df96-7e1a-4b87-8984-3f22f2cdf672" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/b5c0df96-7e1a-4b87-8984-3f22f2cdf672" />
 
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/92ae2bd1-87e6-4911-941d-e92ca06191e9" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/92ae2bd1-87e6-4911-941d-e92ca06191e9" />
 
 
 ### Inject failure:
@@ -17,15 +31,15 @@ No real system disruption is actually performed to preserve /etc.
 ### Detect
 
 ### Recover
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/be153391-44af-428f-854d-09a744cfa8ff" />
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/be153391-44af-428f-854d-09a744cfa8ff" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/be153391-44af-428f-854d-09a744cfa8ff" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/be153391-44af-428f-854d-09a744cfa8ff" />
 
 - T-start: 2:50PM 02/06/26
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/f636a978-cdbd-4e6d-812f-b3fac5c395c1" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/f636a978-cdbd-4e6d-812f-b3fac5c395c1" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/0cc34aee-d156-45ce-abc0-e2f28c00cafc" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/0cc34aee-d156-45ce-abc0-e2f28c00cafc" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/fa1233cd-384e-41b9-b9a9-b7f41e719462" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/fa1233cd-384e-41b9-b9a9-b7f41e719462" />
 
 T.done= 4:47PM
 
@@ -40,11 +54,11 @@ T.done= 4:47PM
 ### Scope:
 
 ### Pre-Conditions
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/2e245865-d706-4a25-815d-e9c4ad65ed10" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/2e245865-d706-4a25-815d-e9c4ad65ed10" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/405596f5-6483-4a65-b9a8-b56ef47aee7b" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/405596f5-6483-4a65-b9a8-b56ef47aee7b" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/a2e37152-fdb3-4c74-9e57-9dbbe8006d42" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/a2e37152-fdb3-4c74-9e57-9dbbe8006d42" />
 
 - Age of latest backup: 17hrs
 
@@ -57,9 +71,9 @@ No real system disruption is actually performed to preserve /etc.
 ### Recover
 - T_start: 4:56PM
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/42ea4a7a-269a-4e27-931f-bf9413fe6b4c" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/42ea4a7a-269a-4e27-931f-bf9413fe6b4c" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/ef4b7ba6-e294-49b4-ae06-03cb9d825f99" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/ef4b7ba6-e294-49b4-ae06-03cb9d825f99" />
 
 T_done: 5:29PM
 
@@ -74,11 +88,11 @@ T_done: 5:29PM
 ### Scope:
 
 ### Pre-Conditions
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/49449c5a-f53b-4a79-abae-f82d2a9452ee" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/49449c5a-f53b-4a79-abae-f82d2a9452ee" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/66973917-a257-472b-9bb9-b8dba16c951d" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/66973917-a257-472b-9bb9-b8dba16c951d" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/29bf1510-bd32-418d-bc67-a3169a7092b9" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/29bf1510-bd32-418d-bc67-a3169a7092b9" />
 
 
 ### Inject failure:
@@ -88,7 +102,7 @@ T_done: 5:29PM
 ### Recover
 T_start: 6:00PM
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/393ad4ec-3381-45f6-bdc5-7289fa86160f" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/393ad4ec-3381-45f6-bdc5-7289fa86160f" />
 
 T_end: 6:29PM
 ### Finding:
@@ -104,15 +118,15 @@ Cannot directly validate application-level recovery (restore_test remains empty 
 Increased recovery complexity and unclear service-level RTO measurement.
 
 ## Mariadb owncloud db
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/0061c42e-4ba0-4cb6-9ae6-11936c8814fb" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/0061c42e-4ba0-4cb6-9ae6-11936c8814fb" />
 
 - Recent backup
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/fe425a2d-f1d6-477d-a7b3-a0f216fd0327" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/fe425a2d-f1d6-477d-a7b3-a0f216fd0327" />
 
 - Current time and mariadb status
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/833f5bfd-08c9-4a88-a4da-5753482579e3" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/833f5bfd-08c9-4a88-a4da-5753482579e3" />
 
 - What oc_users table looks like for ref
 
@@ -123,13 +137,13 @@ T_detect: 9:20PM (Estimate)
 T_start: 9:23PM
 
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/71e21a50-7df3-4082-b94d-63fd89625cfb" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/71e21a50-7df3-4082-b94d-63fd89625cfb" />
 
 -  Copied owncloud sql file from backup server
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/123734c2-9bff-4488-9703-0ae6a24bd388" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/123734c2-9bff-4488-9703-0ae6a24bd388" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/89a45d7b-1783-4096-951f-9f07b41cf639" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/89a45d7b-1783-4096-951f-9f07b41cf639" />
 
 - Forcing mysql to place data in new Database (restore_test)
 - Confirmed the data persisted fine accross the backup
@@ -144,23 +158,24 @@ T_done: 9:47PM
 ### Scope:
 
 ### Pre-Conditions
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/2651c960-a7f2-4fda-a2eb-db2fefd23867" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/2651c960-a7f2-4fda-a2eb-db2fefd23867" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/0c042ddf-2634-4e87-bd74-0bb1e6effddc" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/0c042ddf-2634-4e87-bd74-0bb1e6effddc" />
 
 ### Inject failure:
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/c3d55fd7-a7df-4b3d-8aff-d4f0dee8520f" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/c3d55fd7-a7df-4b3d-8aff-d4f0dee8520f" />
 
 ### Detect
-T_detect: 8:13PM
+- T_detect: 8:13PM
 
 ### Recover
-T_start: 8:16PM
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/9a96ac98-6be7-40f5-9be2-67cac12cd5eb" />
+- T_start: 8:16PM
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/9a96ac98-6be7-40f5-9be2-67cac12cd5eb" />
 
-<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/ebf388e7-9e17-4728-b3d2-f806418660a4" />
 
-T_done: 8:32PM
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/ebf388e7-9e17-4728-b3d2-f806418660a4" />
+
+- T_done: 8:32PM
 
 ### Measure
 - RPO: 13hrs
