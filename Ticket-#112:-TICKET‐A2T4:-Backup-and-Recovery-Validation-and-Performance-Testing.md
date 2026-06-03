@@ -181,4 +181,39 @@ T_done: 9:47PM
 - RPO: 13hrs
 -  RTO: 22mins
 
+## Service: /etc/nagios (Slack notifier)
+## Scope
 
+### Pre-Conditions
+<img width="473" height="182" alt="image" src="https://github.com/user-attachments/assets/3be05c0e-0d06-4ac5-86e7-44ea6df12919" />
+
+### Inject failure:
+<img width="553" height="76" alt="image" src="https://github.com/user-attachments/assets/45cde599-249d-491b-8e86-55e76f74d43b" />
+
+### Detect
+T_detect: 11:15AM
+
+### Recover
+T_start: 11:18AM
+
+<img width="552" height="222" alt="image" src="https://github.com/user-attachments/assets/ed755360-00d9-4d11-8920-08f2fb9a743c" />
+
+<img width="554" height="74" alt="image" src="https://github.com/user-attachments/assets/5931ced6-3fb1-4403-a239-b2e6276787c6" />
+- Verified Backup contains all the same sub directories and files as the original
+
+T_done: 11:26AM
+### Measure
+- RPO: 
+- RTO: 
+##Service:
+## Scope
+
+### Pre-Conditions
+
+### Inject failure:
+
+### Detect
+
+### Recover
+
+### Measure
