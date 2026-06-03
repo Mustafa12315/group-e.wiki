@@ -7,7 +7,8 @@ The objective of this task was to develop a custom Nagios plugin capable of anal
 ## Step 1: Assess the Existing Environment
 ### Nagios Dashboard Overview
 Before implementing the plugin, the current monitoring capabilities were reviewed. 
-<img width="1886" height="891" alt="image" src="https://github.com/user-attachments/assets/f1648195-5710-4cc5-a1cf-2bc573955ae7" />
+<img width="1553" height="691" alt="image" src="https://github.com/user-attachments/assets/4623a184-58a2-41c7-aeb8-fd512939062c" />
+
 The Nagios dashboard shows that all monitored hosts and services are currently operating normally. The environment monitors:
 * CPU Load
 * Disk Space
