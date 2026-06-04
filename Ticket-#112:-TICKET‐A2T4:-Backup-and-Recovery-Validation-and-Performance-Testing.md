@@ -199,21 +199,40 @@ T_start: 11:18AM
 <img width="552" height="222" alt="image" src="https://github.com/user-attachments/assets/ed755360-00d9-4d11-8920-08f2fb9a743c" />
 
 <img width="554" height="74" alt="image" src="https://github.com/user-attachments/assets/5931ced6-3fb1-4403-a239-b2e6276787c6" />
+
 - Verified Backup contains all the same sub directories and files as the original
 
 T_done: 11:26AM
 ### Measure
-- RPO: 
-- RTO: 
-##Service:
+- RPO: 5hrs
+- RTO: 8mins
+
+## Service: Owncloud user data: (/var/www/owncloud/data/ocuser01)
 ## Scope
 
 ### Pre-Conditions
+<img width="561" height="213" alt="image" src="https://github.com/user-attachments/assets/0dd62954-0be8-4a72-9e16-260b9b722b77" />
+
+- Time of last backup: 18:00 03/06/2026
+- Current time: Jun  3 23:40
+- Age of last backup: 5hrs 40mins
 
 ### Inject failure:
+<img width="536" height="135" alt="image" src="https://github.com/user-attachments/assets/e0b30299-7e71-46be-b325-0ed4850ff534" />
 
 ### Detect
+- T_detect: Jun  3 23:42:50 UTC 2026
 
 ### Recover
+<img width="538" height="486" alt="image" src="https://github.com/user-attachments/assets/e5548150-5b34-489b-bd36-a62ee3f4218f" />
 
+- T_start: 11:45AM
+
+<img width="535" height="449" alt="image" src="https://github.com/user-attachments/assets/1a769e2f-26e3-4308-8825-1c2b3d3fb0aa" />
+
+<img width="537" height="102" alt="image" src="https://github.com/user-attachments/assets/79c34e4f-84b0-400e-b838-462fff29f36e" />
+
+- T_done: 12.09PM
 ### Measure
+- RPO: 5hrs 40mins
+- RTO: 24mins
