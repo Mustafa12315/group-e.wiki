@@ -119,6 +119,34 @@ Increased recovery complexity and unclear service-level RTO measurement.
 
 ## Mariadb 
 
+### Pre conditions:
+<img width="550" height="auto" alt="image" src="https://github.com/user-attachments/assets/78648543-4487-4e9f-904b-c201e31803a6" />
+
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/d20844fd-9013-442a-a432-12aaf9c2edfc" />
+
+
+### Inject failure
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/2a503df8-9f66-470a-b6b3-f50f1f40cbf0" />
+
+<img width="779" height="auto" alt="image" src="https://github.com/user-attachments/assets/d3cca841-fc0d-4148-b304-e875f162b526" />
+
+### Detect:
+
+### Recover
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/6a3bd8e8-fa11-493e-93fd-15b7c1691e7e" />
+
+- T_start: Jun  4 07:49:38 UTC 2026
+
+<img width="830" height="auto" alt="image" src="https://github.com/user-attachments/assets/f96b679d-6daf-44b9-948a-014463695998" />
+
+- T_done: Jun  4 08:01:38 UTC 2026
+
+<img width="779" height="263" alt="image" src="https://github.com/user-attachments/assets/4b625b10-d6ac-4190-ae34-aa775d183ebc" />
+
+### Measure
+- RPO: 1hr 49mins
+- RTO: 11mins
+
 ## Mariadb owncloud db
 <img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/0061c42e-4ba0-4cb6-9ae6-11936c8814fb" />
 
@@ -195,7 +223,8 @@ T_done: 9:47PM
 ### Detect
 T_detect: 11:15AM
 
-### Recover
+### Recover\
+
 T_start: 11:18AM
 
 <img width="552" height="222" alt="image" src="https://github.com/user-attachments/assets/ed755360-00d9-4d11-8920-08f2fb9a743c" />
