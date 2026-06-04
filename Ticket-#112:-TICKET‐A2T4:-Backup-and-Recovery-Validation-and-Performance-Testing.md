@@ -207,7 +207,7 @@ T_done: 11:26AM
 - RPO: 5hrs
 - RTO: 8mins
 
-## Service: Owncloud user data: (/var/www/owncloud/data/ocuser01)
+## Service: Owncloud user data: (/var/www/owncloud/data/ocuser20)
 ## Scope
 
 ### Pre-Conditions
@@ -236,3 +236,32 @@ T_done: 11:26AM
 ### Measure
 - RPO: 5hrs 40mins
 - RTO: 24mins
+
+
+## Service: Owncloud user data: (/var/www/owncloud/data/ocuser01)
+<img width="561" height="79" alt="image" src="https://github.com/user-attachments/assets/4231de3a-0655-4949-b588-ee880b8784f7" />
+
+- Age of last backup: 16mins
+
+<img width="536" height="46" alt="image" src="https://github.com/user-attachments/assets/4e6b38a9-155b-4ad0-9ea8-a097887a531d" />
+
+- Moved occuser 01 out of data folder to simulate failure
+
+-T_detect: Thu Jun  4 00:21:19 UTC 2026
+
+<img width="540" height="448" alt="image" src="https://github.com/user-attachments/assets/cd83b56f-1a7b-41d6-b6c9-f39b9bd6351d" />
+
+- T_start: Thu Jun  4 00:21:55 UTC 2026
+
+<img width="538" height="108" alt="image" src="https://github.com/user-attachments/assets/b96e7001-3bc7-4073-bce4-766d033e4fe0" />
+
+- Confirmed data is identical
+
+<img width="534" height="53" alt="image" src="https://github.com/user-attachments/assets/d4609338-7991-4c03-9d4e-c89115b2780f" />
+
+- Moved user data back into data folder
+
+- T_done: Thu Jun  4 00:24:30 UTC 2026
+
+- RPO: 16mins
+- RTO: 3mins
