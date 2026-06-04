@@ -1,4 +1,10 @@
 Refers to ticket: https://request.op-bit.nz/Ticket/Display.html?id=118&results=535be7d4e3d94c78b448be53a8a7d4d4
+
+- Author: Hugo Smith
+- Date discovered: 9:50AM 04/06/2026 
+- Date resolved
+
+
 ## Problem
 Logged in to the server to find that the nagios service was down and couldn't be recovered by applying puppet config.
 
@@ -24,3 +30,7 @@ Logged in to the server to find that the nagios service was down and couldn't be
 <img width="724" height="154" alt="image" src="https://github.com/user-attachments/assets/403ebbac-ac97-403e-b0ac-a864b9e07ef5" />
 
 - Found a permissions issue on the CGI file when checking the logs and had to give execute permission to /usr/lib/cgi-bin/nagios4/status.cgi
+
+<img width="1005" height="993" alt="image" src="https://github.com/user-attachments/assets/a130f9a5-2683-42c4-926b-4c19b693ecff" />
+
+- Nagios back up and functioning normally
