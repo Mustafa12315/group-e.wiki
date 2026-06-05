@@ -47,12 +47,10 @@ The following checks were performed:
 
 <img width="568" height="108" alt="image" src="https://github.com/user-attachments/assets/11eccf1e-8917-406b-8a15-a67170c886da" />
 
-4. Tested access to the log file using the Apache service account (www-data)
-
 It was discovered that the Apache user could not access the Nagios log directory due to insufficient directory permissions:
 <img width="480" height="32" alt="image" src="https://github.com/user-attachments/assets/5db3f610-cf06-44e9-abd9-6b095c45ea54" />
 
-Root Cause:
+### Root Cause:
 The Nagios log directory permissions prevented the Apache service account(www-data) from traversing the directory and accessing the log file required by the Alert History and Event Log reporting Functions.
 
 Corrective Actions Performed:
@@ -66,6 +64,16 @@ Corrective Actions Performed:
 <img width="351" height="37" alt="image" src="https://github.com/user-attachments/assets/8050a430-bd1a-499f-8880-0296988ff9b5" />
 
 4. Performed validation testing to confirm the access to the log file.
+<img width="1298" height="997" alt="image" src="https://github.com/user-attachments/assets/a7b36520-e32c-4962-9891-169892c02d4e" />
+
+###  Testing in Nagios:
+#### Alert History:
+
+<img width="741" height="404" alt="image" src="https://github.com/user-attachments/assets/fe95b3c8-9a98-4985-a05b-73968acf83d3" />
+
+#### Event Log:
+
+<img width="771" height="635" alt="image" src="https://github.com/user-attachments/assets/d623f07a-5fd2-42a6-9382-720d80549f8b" />
 
 This issue only affected the Nagios reporting functionality and the Nagios Monitoring remained operational through the monitoring period and all monitoring checks continued to execute successfully.
 
