@@ -60,11 +60,12 @@ Corrective Actions Performed:
 <img width="520" height="31" alt="image" src="https://github.com/user-attachments/assets/48d1067c-3223-4ac1-977c-7e711cc065ac" />
 
 2. Reviewed Nagios Log file and directory permissions
+<img width="443" height="64" alt="image" src="https://github.com/user-attachments/assets/c2997dbd-7a72-41fe-bf89-6b914477bd73" />
+
 3. Restarted Apache and Nagios Services:
 <img width="351" height="37" alt="image" src="https://github.com/user-attachments/assets/8050a430-bd1a-499f-8880-0296988ff9b5" />
 
 4. Performed validation testing to confirm the access to the log file.
-<img width="443" height="64" alt="image" src="https://github.com/user-attachments/assets/c2997dbd-7a72-41fe-bf89-6b914477bd73" />
 
 This issue only affected the Nagios reporting functionality and the Nagios Monitoring remained operational through the monitoring period and all monitoring checks continued to execute successfully.
 
