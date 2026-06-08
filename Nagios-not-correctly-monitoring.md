@@ -16,6 +16,10 @@
 
 <img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/a204aaae-003b-442d-9ab6-5257a20778b1" />
 
-- Cache directory was missing
+- Config Cache directory was missing
 
 <img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/188f18d0-1590-41f5-80c6-9faf4506b0de" />
+
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/0d61896b-5dee-4a6c-aef0-fed9f9012603" />
+
+- Nagios monitoring correctly again
