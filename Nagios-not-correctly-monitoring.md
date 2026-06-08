@@ -16,6 +16,10 @@
 
 <img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/a204aaae-003b-442d-9ab6-5257a20778b1" />
 
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/f18e9c1d-069b-4e46-ad35-8f1d14eb737d" />
+
+- Also found another disk bomb
+
 - Config Cache directory was missing
 
 <img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/188f18d0-1590-41f5-80c6-9faf4506b0de" />
