@@ -17,4 +17,8 @@
 
 <img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/7838c4b5-ba37-49a9-8212-47e5a8ca1100" />
 
-<img width="1380" height="238" alt="image" src="https://github.com/user-attachments/assets/ea47bb93-4b6a-444e-9345-855a699f0d45" />
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/ea47bb93-4b6a-444e-9345-855a699f0d45" />
+
+<img width="850" height="auto" alt="image" src="https://github.com/user-attachments/assets/70f21097-6b6f-487c-8cf5-ba67c2e18748" />
+
+- Owncloud back up and running after the fix
