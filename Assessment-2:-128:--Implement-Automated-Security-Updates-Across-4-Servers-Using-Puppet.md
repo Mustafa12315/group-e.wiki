@@ -63,32 +63,39 @@ Responsibilities:
 ## Deployment Process
 ### Step 1 – Create Puppet Module
 A new Puppet module named system_updates was created within the Puppet environment.
-
 Screenshot:
-<img width="844" height="45" alt="image" src="https://github.com/user-attachments/assets/7b83a295-b00c-42b4-8a77-79b3953c445c" />
+
+<img width="817" height="430" alt="image" src="https://github.com/user-attachments/assets/576bdb34-716d-44f6-9f38-7a3aa507ac28" />
 
 ### Step 2 – Create Puppet Manifest
 The manifest was configured to:
 
-Create /var/log/system_updates
-Deploy update script
-Configure scheduled execution
+* Create /var/log/system_updates
+* Deploy update script
+* Configure scheduled execution
 
 Screenshot:
-<img width="802" height="407" alt="image" src="https://github.com/user-attachments/assets/c2436912-694c-40a4-b8f1-af2c0a8b2020" />
+
+<img width="856" height="145" alt="image" src="https://github.com/user-attachments/assets/630c02f7-0cff-4c42-b30a-d81156451999" />
 
 ### Step 3 – Create Update Script
 
 A shell script was developed to perform:
 
+``
 apt-get update
+``
 
 and write results to:
 
+``
 /var/log/system_updates/
+``
 
 Screenshot:
-[Insert Screenshot – Script Creation]
+
+<img width="973" height="598" alt="image" src="https://github.com/user-attachments/assets/8749fd33-4b4a-485a-bf2d-ba4103979f98" />
+
 
 ### Step 4 – Deploy Module to Nodes
 
@@ -100,6 +107,7 @@ node 'backup-e.oe2.org.nz'
 node 'mgmt-e.oe2.org.nz'
 
 Screenshot:
+
 <img width="450" height="838" alt="image" src="https://github.com/user-attachments/assets/6a7f94b7-5f8b-40b3-9737-dead44a5b111" />
 
 ### Step 5 – Apply Puppet Configuration
@@ -110,47 +118,58 @@ Command used:
 
 sudo puppet agent -t
 
-Screenshot:
-[Insert Screenshot – First Puppet Run]
+1. Mgmt
+<img width="1027" height="673" alt="image" src="https://github.com/user-attachments/assets/28e82c22-1853-410c-858d-1ad2b561d19d" />
 
-Testing and Validation
-Test 1 – Puppet Deployment
+2. Db
+
+<img width="997" height="267" alt="image" src="https://github.com/user-attachments/assets/28ebcc28-256e-4fca-b7b2-61ecaf71bd07" />
+
+and then 
+
+<img width="1105" height="826" alt="image" src="https://github.com/user-attachments/assets/a32d805e-badd-4313-8f07-cfbfdf85e9e9" />
+
+3. App
+
+<img width="1059" height="266" alt="image" src="https://github.com/user-attachments/assets/937d9d6e-9d7b-4480-9016-8da3d9b0f31f" />
+
+and 
+
+<img width="391" height="47" alt="image" src="https://github.com/user-attachments/assets/9dde8e74-aba2-4466-bd8e-64544608b717" />
+
+## Testing and Validation
+### Test 1 – Puppet Deployment
 
 Objective:
-
 Verify Puppet successfully deploys resources.
-
 Result:
-
 Puppet created:
-
-Log directory
-Update script
-Scheduled cron job
-
+* Log directory
+* Update script
+* Scheduled cron job
 Outcome:
-
-PASS
-
+**PASS**
 Screenshot:
+
 [Insert Screenshot – Puppet Creating Resources]
 
-Test 2 – Cron Job Verification
-
+### Test 2 – Cron Job Verification
 Command:
-
-sudo crontab -l
-
+* sudo crontab -l
 Result:
 
+``
 0 0 */2 * * /usr/local/sbin/run_apt_update.sh
-
+``
 Outcome:
 
 PASS
 
 Screenshot:
-[Insert Screenshot – Cron Job]
+<img width="391" height="47" alt="image" src="https://github.com/user-attachments/assets/9dde8e74-aba2-4466-bd8e-64544608b717" />
+<img width="378" height="36" alt="image" src="https://github.com/user-attachments/assets/9ee0d51c-e4e2-4dfe-8f77-14d4c639f0ef" />
+
+<img width="1310" height="58" alt="image" src="https://github.com/user-attachments/assets/72635a0a-d45e-408c-bf6f-50d77cc5311c" />
 
 Test 3 – Log Directory Verification
 
@@ -167,7 +186,9 @@ Outcome:
 PASS
 
 Screenshot:
-[Insert Screenshot – Log Directory]
+
+<img width="1662" height="556" alt="image" src="https://github.com/user-attachments/assets/a5bc403b-5ea6-43e7-a3d7-4cbb12480b91" />
+
 
 Test 4 – Script Verification
 
@@ -184,13 +205,13 @@ Outcome:
 PASS
 
 Screenshot:
-[Insert Screenshot – Script Execution]
+<img width="1536" height="551" alt="image" src="https://github.com/user-attachments/assets/91483115-767d-4364-8add-40431a86e67f" />
 
 Test 5 – Log File Verification
 
 Command:
 
-sudo tail -20 /var/log/system_updates/apt-update-YYYY-MM-DD.log
+sudo tail -20 /var/log/system_updates/apt-update-$(date +%F).log
 
 Result:
 
@@ -201,7 +222,8 @@ Outcome:
 PASS
 
 Screenshot:
-[Insert Screenshot – Log File Contents]
+<img width="1840" height="859" alt="image" src="https://github.com/user-attachments/assets/d6a437db-2d48-464a-a7da-0dffe4ce12bb" />
+
 
 Test 6 – Idempotency Verification
 
@@ -222,30 +244,8 @@ Outcome:
 PASS
 
 Screenshot:
-[Insert Screenshot – Second Puppet Run]
+<img width="1887" height="1017" alt="image" src="https://github.com/user-attachments/assets/b7dd8935-8e91-49c1-b5dc-ac73ce1482d6" />
 
-Test 7 – Multi-Server Validation
-
-Validation was performed on:
-
-mgmt-e
-app-e
-db-e
-backup-e
-
-Each server contained:
-
-Scheduled cron job
-Update script
-Log directory
-Update log file
-
-Outcome:
-
-PASS
-
-Screenshot:
-[Insert Screenshot – Validation on All Servers]
 
 Troubleshooting
 Issue 1 – Puppet Cron Parameter Errors
@@ -260,9 +260,14 @@ and
 
 no parameter named 'day'
 
+<img width="942" height="383" alt="image" src="https://github.com/user-attachments/assets/7ebdc7b1-2a66-46d6-bad9-0dbc11a025b5" />
+
+
 Resolution:
 
 The cron schedule was modified to use supported Puppet cron parameters.
+
+<img width="807" height="417" alt="image" src="https://github.com/user-attachments/assets/ef507c60-7d3f-404b-9dc0-a97453b3cd48" />
 
 Outcome:
 
@@ -276,21 +281,25 @@ Could not get lock /var/lib/apt/lists/lock
 
 Investigation identified a long-running apt-get process holding the lock.
 
+<img width="634" height="203" alt="image" src="https://github.com/user-attachments/assets/5973f441-eaf0-45f3-92ca-b0af30da11a6" />
+
 Diagnostic commands:
 
 ps -fp <PID>
+<img width="568" height="46" alt="image" src="https://github.com/user-attachments/assets/228c8159-6912-4654-a12d-4463aeb76504" />
+
 strace -p <PID>
+<img width="641" height="169" alt="image" src="https://github.com/user-attachments/assets/1739112c-81b0-4414-92d2-e6ed9577777a" />
 
 Resolution:
 
 The stalled process was terminated and the update script was executed again successfully.
+<img width="674" height="199" alt="image" src="https://github.com/user-attachments/assets/a1846439-0e81-4a26-9eb7-4113aedca0cc" />
 
 Outcome:
 
 Resolved successfully.
 
-Screenshot:
-[Insert Screenshot – Apt Lock Troubleshooting]
 
 Issue 3 – OwnCloud Database Connectivity
 
@@ -298,7 +307,7 @@ During Puppet execution, unrelated OwnCloud configuration tasks failed due to a 
 
 Investigation determined that MariaDB had reverted to:
 
-bind-address = 127.0.0.1
+* bind-address = 127.0.0.1
 
 which prevented remote connections.
 
@@ -309,6 +318,7 @@ The Puppet-managed MariaDB configuration was updated to:
 bind-address = 0.0.0.0
 
 MariaDB was restarted and connectivity was restored.
+<img width="689" height="236" alt="image" src="https://github.com/user-attachments/assets/bf4e2828-1812-475f-99da-4991b4302f3d" />
 
 Outcome:
 
@@ -324,12 +334,12 @@ The system_updates Puppet module was successfully developed, deployed, and valid
 
 The solution achieved the following objectives:
 
-Automated apt-get update scheduling
-Centralised update logging
-Successful Puppet deployment
-Idempotent configuration management
-Multi-server consistency
-Successful validation on all target systems
+* Automated apt-get update scheduling
+* Centralised update logging
+* Successful Puppet deployment
+* Idempotent configuration management
+* Multi-server consistency
+* Successful validation on all target systems
 
 All ticket requirements were met
 
