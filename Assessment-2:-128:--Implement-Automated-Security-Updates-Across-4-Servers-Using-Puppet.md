@@ -198,46 +198,50 @@ Screenshot:
 <img width="1662" height="556" alt="image" src="https://github.com/user-attachments/assets/a5bc403b-5ea6-43e7-a3d7-4cbb12480b91" />
 
 
-Test 4 – Script Verification
+### Test 4 – Script Verification
 
 Command:
 
+``
 sudo /usr/local/sbin/run_apt_update.sh
+``
 
 Result:
-
 Script executed successfully and produced log output.
 
 Outcome:
-
-PASS
+**PASS**
 
 Screenshot:
+
 <img width="1536" height="551" alt="image" src="https://github.com/user-attachments/assets/91483115-767d-4364-8add-40431a86e67f" />
 
-Test 5 – Log File Verification
+### Test 5 – Log File Verification
 
 Command:
 
+``
 sudo tail -20 /var/log/system_updates/apt-update-$(date +%F).log
+``
 
 Result:
-
 Log entries confirmed update activity and execution timestamps.
 
 Outcome:
-
-PASS
+**PASS**
 
 Screenshot:
+
 <img width="1840" height="859" alt="image" src="https://github.com/user-attachments/assets/d6a437db-2d48-464a-a7da-0dffe4ce12bb" />
 
 
-Test 6 – Idempotency Verification
+### Test 6 – Idempotency Verification
 
 Command:
 
+``
 sudo puppet agent -t
+``
 
 The command was executed a second time after deployment.
 
@@ -248,44 +252,38 @@ No additional resources were created.
 The module remained in the desired state.
 
 Outcome:
-
-PASS
+**PASS**
 
 Screenshot:
+
 <img width="1887" height="1017" alt="image" src="https://github.com/user-attachments/assets/b7dd8935-8e91-49c1-b5dc-ac73ce1482d6" />
 
 
-Troubleshooting
-Issue 1 – Puppet Cron Parameter Errors
+## Troubleshooting
+### Issue 1 – Puppet Cron Parameter Errors
 
 During implementation, Puppet generated errors when unsupported cron parameters were used.
 
 Error examples included:
 
-weekday is not a valid weekday
-
-and
-
-no parameter named 'day'
+* weekday is not a valid weekday
+* no parameter named 'day'
 
 <img width="942" height="383" alt="image" src="https://github.com/user-attachments/assets/7ebdc7b1-2a66-46d6-bad9-0dbc11a025b5" />
 
-
-Resolution:
+### Resolution:
 
 The cron schedule was modified to use supported Puppet cron parameters.
 
 <img width="807" height="417" alt="image" src="https://github.com/user-attachments/assets/ef507c60-7d3f-404b-9dc0-a97453b3cd48" />
 
 Outcome:
+**Resolved successfully.**
 
-Resolved successfully.
-
-Issue 2 – Apt Lock File
+### Issue 2 – Apt Lock File
 
 During testing on app-e, the update script reported:
-
-Could not get lock /var/lib/apt/lists/lock
+* Could not get lock /var/lib/apt/lists/lock
 
 Investigation identified a long-running apt-get process holding the lock.
 
@@ -293,23 +291,24 @@ Investigation identified a long-running apt-get process holding the lock.
 
 Diagnostic commands:
 
-ps -fp <PID>
+* ps -fp <PID>
+
 <img width="568" height="46" alt="image" src="https://github.com/user-attachments/assets/228c8159-6912-4654-a12d-4463aeb76504" />
 
-strace -p <PID>
+* strace -p <PID>
+
 <img width="641" height="169" alt="image" src="https://github.com/user-attachments/assets/1739112c-81b0-4414-92d2-e6ed9577777a" />
 
-Resolution:
+### Resolution:
 
 The stalled process was terminated and the update script was executed again successfully.
 <img width="674" height="199" alt="image" src="https://github.com/user-attachments/assets/a1846439-0e81-4a26-9eb7-4113aedca0cc" />
 
 Outcome:
+**Resolved successfully.**
 
-Resolved successfully.
 
-
-Issue 3 – OwnCloud Database Connectivity
+### Issue 3 – OwnCloud Database Connectivity
 
 During Puppet execution, unrelated OwnCloud configuration tasks failed due to a database connectivity issue.
 
@@ -319,24 +318,22 @@ Investigation determined that MariaDB had reverted to:
 
 which prevented remote connections.
 
-Resolution:
+### Resolution:
 
 The Puppet-managed MariaDB configuration was updated to:
-
-bind-address = 0.0.0.0
+* bind-address = 0.0.0.0
 
 MariaDB was restarted and connectivity was restored.
+
 <img width="689" height="236" alt="image" src="https://github.com/user-attachments/assets/bf4e2828-1812-475f-99da-4991b4302f3d" />
 
 Outcome:
+**Resolved successfully.**
 
-Resolved successfully.
+****Note:****
+****This issue was unrelated to the system_updates module.****
 
-Note:
-
-This issue was unrelated to the system_updates module.
-
-Outcomes
+### Outcomes
 
 The system_updates Puppet module was successfully developed, deployed, and validated across all four Ubuntu 22.04 servers.
 
