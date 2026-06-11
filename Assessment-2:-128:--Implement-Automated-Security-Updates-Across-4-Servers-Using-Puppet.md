@@ -101,10 +101,10 @@ Screenshot:
 
 The module was included in:
 
-node 'db-e.oe2.org.nz'
-node 'app-e.oe2.org.nz'
-node 'backup-e.oe2.org.nz'
-node 'mgmt-e.oe2.org.nz'
+* node 'db-e.oe2.org.nz'
+* node 'app-e.oe2.org.nz'
+* node 'backup-e.oe2.org.nz'
+* node 'mgmt-e.oe2.org.nz'
 
 Screenshot:
 
@@ -137,6 +137,10 @@ and
 
 <img width="391" height="47" alt="image" src="https://github.com/user-attachments/assets/9dde8e74-aba2-4466-bd8e-64544608b717" />
 
+4. Backup
+
+<img width="941" height="682" alt="image" src="https://github.com/user-attachments/assets/06543527-0bf3-4f0c-8ede-d66679099fb0" />
+
 ## Testing and Validation
 ### Test 1 – Puppet Deployment
 
@@ -149,24 +153,28 @@ Puppet created:
 * Scheduled cron job
 Outcome:
 **PASS**
-Screenshot:
 
-[Insert Screenshot – Puppet Creating Resources]
 
 ### Test 2 – Cron Job Verification
 Command:
-* sudo crontab -l
+
+``
+ sudo crontab -l
+``
+
 Result:
 
 ``
 0 0 */2 * * /usr/local/sbin/run_apt_update.sh
 ``
-Outcome:
 
+Outcome:
 PASS
 
 Screenshot:
+
 <img width="391" height="47" alt="image" src="https://github.com/user-attachments/assets/9dde8e74-aba2-4466-bd8e-64544608b717" />
+
 <img width="378" height="36" alt="image" src="https://github.com/user-attachments/assets/9ee0d51c-e4e2-4dfe-8f77-14d4c639f0ef" />
 
 <img width="1310" height="58" alt="image" src="https://github.com/user-attachments/assets/72635a0a-d45e-408c-bf6f-50d77cc5311c" />
@@ -175,15 +183,15 @@ Test 3 – Log Directory Verification
 
 Command:
 
+``
 ls -ld /var/log/system_updates
+``
 
 Result:
-
 Directory successfully created.
 
 Outcome:
-
-PASS
+**PASS**
 
 Screenshot:
 
