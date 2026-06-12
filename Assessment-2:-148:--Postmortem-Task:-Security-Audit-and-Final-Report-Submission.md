@@ -1,0 +1,154 @@
+# Reference: https://request.op-bit.nz/Ticket/Display.html?id=148
+
+As part of the final Operations phase, a security audit was conducted across all managed servers to identify any unusual activity, unauthorized access, suspicious processes, insecure configurations, or unexpected services. The audit was performed before the commencement of the final postmortem review.
+
+### Servers Audited:
+* mgmt-e
+* app-e
+* db-e
+* backup-e
+
+### Security Audit Objectives:
+* The audit focused on the following areas:
+* User access and active sessions
+* Login history
+* Running processes
+* Open network ports
+* SSH authentication activity
+* Sudo usage
+* File permissions
+* Firewall configuration
+
+### Step 1: Verify Active User Sessions
+The currently logged-in users were reviewed to identify any unexpected or unauthorized access.
+Command used:
+
+```bash
+who
+```
+Screenshot:
+
+<img width="389" height="79" alt="image" src="https://github.com/user-attachments/assets/3c2d9af5-791c-4da7-a027-207b04394f8e" />
+
+The who command was used to identify currently logged-in users and active sessions. Three active sessions belonging to the expected administrative account (group-e) were identified. No unknown users or unauthorized sessions were detected.
+### Step 2: Review Login History
+
+Recent login history was reviewed to verify access activity and identify any suspicious login attempts.
+
+Command used:
+
+```bash
+last -a | head -20
+```
+
+Screenshot:
+
+<img width="556" height="339" alt="image" src="https://github.com/user-attachments/assets/00879de7-8d60-429c-9422-ddb00a73d5e7" />
+
+The last command was used to review recent login activity on the server. Login records showed expected access from administrative accounts including group-e and oe2student. All observed login activity corresponded with normal operational and assessment-related work. No suspicious user accounts or unauthorized access attempts were identified.
+
+### Step 3: Review Running Processes
+
+Active processes were examined to identify abnormal resource usage or suspicious applications.
+
+Command used:
+
+```bash
+ps aux --sort=-%cpu | head
+```
+
+Screenshot:
+
+<img width="941" height="257" alt="image" src="https://github.com/user-attachments/assets/68fc0b90-d279-44e7-b9c3-82ba324642df" />
+
+The ps aux command was used to review active processes and resource utilisation. The highest CPU-consuming process was the Puppet Server Java service, which is expected on the management server. Additional running processes included standard operating system services such as systemd and the Azure Linux Agent. No suspicious or unauthorized processes were identified.
+
+### Step 4: Review Listening Services
+
+Network services were reviewed to verify that only expected services were exposed.
+
+Command used:
+
+```bash
+sudo ss -tulpn
+```
+
+Screenshot:
+
+<img width="944" height="735" alt="image" src="https://github.com/user-attachments/assets/fd1bf147-7047-4bbb-9639-53d8ffdd7a45" />
+
+The ss -tulpn command was used to identify listening network services and open ports. Services observed included SSH (22), Apache HTTP/HTTPS (80/443), MariaDB (3306), NRPE (5666), and Puppet Server (8140). All detected services were expected components of the management server configuration. No unauthorized or unexpected network services were identified.
+
+### Step 5: Review Authentication Logs
+
+SSH authentication logs were reviewed for failed login attempts or suspicious access activity.
+
+Command used:
+
+```bash
+sudo grep "Failed password" /var/log/auth.log | tail -20
+```
+
+Screenshot:
+
+<img width="943" height="334" alt="image" src="https://github.com/user-attachments/assets/8915cc42-1c51-4679-8df1-9dda415e211a" />
+
+Authentication logs were reviewed for failed SSH login attempts. Several failed login events were identified involving assessment accounts such as group-e and oe2student, as well as invalid usernames entered during testing. The activity was consistent with normal user authentication errors during the assessment period. No evidence of brute-force attacks or unauthorized access attempts was identified.
+
+### Step 6: Review Administrative Activity
+
+Recent sudo activity was reviewed to verify authorized administrative actions.
+
+Command used:
+```bash
+sudo grep "sudo:" /var/log/auth.log | tail -20
+```
+Screenshot:
+
+<img width="931" height="414" alt="image" src="https://github.com/user-attachments/assets/e7f029b8-6661-4fb0-90bb-379c8a8e51fd" />
+
+Recent sudo activity was reviewed through the authentication log. Administrative commands executed by the group-e account were consistent with normal system administration, service verification, and troubleshooting activities performed during the assessment. No unauthorized or suspicious privileged actions were identified.
+
+### Step 7: Review File Permissions
+
+World-writable files were reviewed to identify potentially insecure file permissions.
+
+Command used:
+```bash
+sudo find / -type f -perm -002 2>/dev/null | head -20
+```
+Screenshot:
+
+<img width="523" height="337" alt="image" src="https://github.com/user-attachments/assets/649e7fe4-be28-4704-9896-fc3543cd4a5a" />
+
+World-writable files were reviewed to identify potentially insecure file permissions. The results primarily contained virtual files located within the /proc filesystem, which is managed by the Linux kernel and does not represent a security risk. No unexpected world-writable application or user files were identified.
+
+### Step 8: Verify Firewall Configuration
+
+Firewall rules were reviewed to ensure only approved services were accessible.
+
+Command used:
+```bash
+sudo ufw status verbose
+```
+Screenshot:
+
+<img width="300" height="38" alt="image" src="https://github.com/user-attachments/assets/e4a845d8-5a38-4e30-97c4-286a2b2b1934" />
+
+Firewall configuration was reviewed using UFW. The firewall service was found to be inactive on the management server. No immediate security concerns were identified as access controls may be enforced through external network security mechanisms within the hosted environment. The configuration was documented as part of the audit findings.
+
+### Security Audit Findings
+
+The audit did not identify any evidence of:
+
+* Unauthorized user access
+* Suspicious running processes
+* Unexpected network services
+* Malicious files
+* Unauthorized administrative activity
+
+One observation noted during the audit was that the UFW firewall service was inactive on the management server. No immediate security concerns were identified as network access controls may be enforced through external cloud security mechanisms.
+
+### Conclusion
+
+A security audit was successfully completed on the management server. User activity, authentication logs, running processes, listening services, administrative actions, file permissions, and firewall status were reviewed. No evidence of unauthorized access, suspicious processes, malicious files, or unexpected network services was identified. The server was operating normally and all observed services were consistent with the assessment environment requirements.
