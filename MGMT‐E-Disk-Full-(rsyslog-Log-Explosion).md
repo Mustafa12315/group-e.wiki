@@ -90,9 +90,9 @@ df -h
 
 Screenshot:
 
-<img width="937" height="520" alt="5" src="https://github.com/user-attachments/assets/9dbf5ed0-a87f-4425-98e4-97f756e64a00" />
+<img width="458" height="156" alt="6" src="https://github.com/user-attachments/assets/16bfc9d1-f499-415d-85c6-86677ff5d7bc" />
 
-The root filesystem was found to be completely full.
+The root filesystem was operating at 100% utilisation, confirming that disk exhaustion was affecting normal system operations.
 
 ```text
 Filesystem      Size  Used Avail Use%
@@ -119,7 +119,7 @@ sudo truncate -s 0 /var/log/nagios4/nagios.log
 
 Screenshot:
 
-<img width="458" height="156" alt="6" src="https://github.com/user-attachments/assets/16bfc9d1-f499-415d-85c6-86677ff5d7bc" />
+<img width="810" height="351" alt="7" src="https://github.com/user-attachments/assets/f8cb3f5e-849d-4755-93e8-c79c77cf1216" />
 
 Old journal entries and large log files were cleaned to reduce disk usage.
 
@@ -137,7 +137,7 @@ sudo du -xh / | sort -rh | head -20
 
 Screenshot:
 
-<img width="810" height="351" alt="7" src="https://github.com/user-attachments/assets/f8cb3f5e-849d-4755-93e8-c79c77cf1216" />
+<img width="410" height="315" alt="9" src="https://github.com/user-attachments/assets/fff74312-c9bc-4fac-a194-ce923ac9ecb1" />
 
 Analysis identified the following high-consumption directories:
 
@@ -164,7 +164,7 @@ sudo find /var/log/remote/backup-e -type f -size +100M -ls
 
 Screenshot:
 
-<img width="508" height="192" alt="8" src="https://github.com/user-attachments/assets/e54b10c8-ac18-4d67-88a9-04c0a850b3e2" />
+<img width="833" height="30" alt="10" src="https://github.com/user-attachments/assets/690735e5-3889-4a16-81a3-76cfcc6a584b" />
 
 The investigation identified a single oversized log file:
 
@@ -194,10 +194,10 @@ sudo find /var/log/remote/backup-e -type f -exec du -h {} + | sort -rh | head -2
 
 Screenshots:
 
-<img width="410" height="315" alt="9" src="https://github.com/user-attachments/assets/fff74312-c9bc-4fac-a194-ce923ac9ecb1" />
-<img width="833" height="30" alt="10" src="https://github.com/user-attachments/assets/690735e5-3889-4a16-81a3-76cfcc6a584b" />
 <img width="393" height="105" alt="11" src="https://github.com/user-attachments/assets/b4edba5b-6c7c-4b2b-abf4-2faa0144a155" />
 <img width="525" height="317" alt="12" src="https://github.com/user-attachments/assets/bc7ec8a2-4e45-47d8-ac15-1fa1e1db8dd1" />
+<img width="508" height="192" alt="8" src="https://github.com/user-attachments/assets/e54b10c8-ac18-4d67-88a9-04c0a850b3e2" />
+<img width="705" height="347" alt="13" src="https://github.com/user-attachments/assets/9f2ce6d8-0d04-49dd-947e-66d298785899" />
 
 The investigation confirmed that rsyslogd.log was responsible for the majority of storage consumption within the remote logging directory.
 
@@ -214,8 +214,6 @@ sudo tail -50 /var/log/remote/backup-e/rsyslogd.log
 ```
 
 Screenshot:
-
-<img width="705" height="347" alt="13" src="https://github.com/user-attachments/assets/9f2ce6d8-0d04-49dd-947e-66d298785899" />
 
 The log contained repeated messages indicating storage exhaustion:
 
