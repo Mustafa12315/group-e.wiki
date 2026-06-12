@@ -571,7 +571,7 @@ One observation noted during the audit was that the UFW firewall service was ina
 A security audit was successfully completed on the backup server. User activity, authentication logs, running processes, listening services, administrative actions, file permissions, and firewall status were reviewed. No evidence of unauthorized access, suspicious processes, malicious files, or unexpected network services was identified. The server was operating normally and all observed services were consistent with the assessment environment requirements.
 
 
-## ## Overall Security Audit Summary
+## Overall Security Audit Summary
 
 A security audit was successfully completed across all managed servers including mgmt-e, app-e, db-e, and backup-e. User activity, authentication logs, running processes, listening services, administrative actions, file permissions, and firewall configurations were reviewed on each system.
 
