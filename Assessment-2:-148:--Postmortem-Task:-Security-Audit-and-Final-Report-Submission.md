@@ -19,6 +19,8 @@ As part of the final Operations phase, a security audit was conducted across all
 * File permissions
 * Firewall configuration
 
+## Management Server (mgmt-e)
+
 ### Step 1: Verify Active User Sessions
 The currently logged-in users were reviewed to identify any unexpected or unauthorized access.
 Command used:
