@@ -196,7 +196,7 @@ Screenshots:
 
 <img width="393" height="105" alt="11" src="https://github.com/user-attachments/assets/b4edba5b-6c7c-4b2b-abf4-2faa0144a155" />
 <img width="525" height="317" alt="12" src="https://github.com/user-attachments/assets/bc7ec8a2-4e45-47d8-ac15-1fa1e1db8dd1" />
-<img width="508" height="192" alt="8" src="https://github.com/user-attachments/assets/e54b10c8-ac18-4d67-88a9-04c0a850b3e2" />
+<img width="938" height="588" alt="14" src="https://github.com/user-attachments/assets/0e8d3f58-8724-42d9-bcbf-583621bbc9f1" />
 <img width="705" height="347" alt="13" src="https://github.com/user-attachments/assets/9f2ce6d8-0d04-49dd-947e-66d298785899" />
 
 The investigation confirmed that rsyslogd.log was responsible for the majority of storage consumption within the remote logging directory.
@@ -214,6 +214,8 @@ sudo tail -50 /var/log/remote/backup-e/rsyslogd.log
 ```
 
 Screenshot:
+
+<img width="936" height="272" alt="image" src="https://github.com/user-attachments/assets/cceb9d9c-6ec4-4358-9f13-e7c3a7e7cfe8" />
 
 The log contained repeated messages indicating storage exhaustion:
 
@@ -237,7 +239,8 @@ sudo truncate -s 0 /var/log/remote/backup-e/rsyslogd.log
 
 Screenshot:
 
-<img width="938" height="588" alt="14" src="https://github.com/user-attachments/assets/0e8d3f58-8724-42d9-bcbf-583621bbc9f1" />
+<img width="538" height="20" alt="image" src="https://github.com/user-attachments/assets/7c803f04-c054-4b13-b595-4222d9fe03b7" />
+
 
 The log file was reduced to zero size while preserving the file itself for continued logging operations.
 
