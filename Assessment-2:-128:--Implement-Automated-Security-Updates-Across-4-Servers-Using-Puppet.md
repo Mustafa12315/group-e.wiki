@@ -27,11 +27,13 @@ The module performs the following tasks:
 
 
 ### Module Components
-system_updates/ 
-├── manifests/ 
-│   └── init.pp 
-└── files/ 
-     └── run_apt_update.sh
+```text
+system_updates/
+├── manifests/
+│   └── init.pp
+└── files/
+    └── run_apt_update.sh
+```
 <img width="820" height="109" alt="image" src="https://github.com/user-attachments/assets/90ff3782-f3a5-4feb-85f4-d215b3fb8bce" />
 
 
