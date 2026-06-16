@@ -43,22 +43,33 @@ To improve security and prevent downgrade attacks, the HTTP Strict Transport Sec
 `` 
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 ``
+
 <img width="671" height="485" alt="image" src="https://github.com/user-attachments/assets/146ea5e1-d8b0-4fc8-bdab-9fdebe7b7b4c" />
+
 And was confirmed in:
+
 <img width="500" height="189" alt="image" src="https://github.com/user-attachments/assets/076d05ce-3581-4d28-9b1f-965cf3fe9ac9" />
 
 * Verifying the connection with openssl s_client -connect yourserver:443:
+
 <img width="559" height="186" alt="image" src="https://github.com/user-attachments/assets/6f6dac9a-b5cb-4a81-bc97-7aa9b76633db" />
+
 * As you can see the browser uses HTTPS and there is no issues:
+
 <img width="886" height="505" alt="image" src="https://github.com/user-attachments/assets/c7ba68f0-9e38-4b7a-bd1c-9ef2aab0b579" />
 
 ## STEP 5 Disable TLS 1.0 and 1.1 :
+
 Before doing it the SSL protocol was:
+
 <img width="571" height="34" alt="image" src="https://github.com/user-attachments/assets/3d0ed08a-c9f0-4d75-9292-1afc395f4f28" />
 
 <img width="660" height="782" alt="image" src="https://github.com/user-attachments/assets/462c2ec5-b8a8-40d4-a92c-13c0e7cc88ab" />
+
  And Now it has been changed to :
+
 <img width="525" height="42" alt="image" src="https://github.com/user-attachments/assets/6ce17d7f-902b-47c4-8d46-dc1a70b87033" />
 
 * Testing that if it has been completely diabled:
+
 <img width="929" height="706" alt="image" src="https://github.com/user-attachments/assets/3d62651f-6fce-4e57-a0ef-f30288cd8944" />
