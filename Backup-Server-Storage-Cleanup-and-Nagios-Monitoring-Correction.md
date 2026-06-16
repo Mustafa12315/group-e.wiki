@@ -62,6 +62,7 @@ The backup job was configured to execute every six hours.
 Older backup snapshots were removed to recover storage space while retaining recent recovery points.
 
 Commands used:
+
 ```bash
 cd /home/backup/backup-e/backup
 ```
@@ -70,7 +71,7 @@ sudo rm -rf 2026-06-01*
 sudo rm -rf 2026-06-02*
 sudo rm -rf 2026-06-03*
 sudo rm -rf 2026-06-04*
-```
+
 
 Screenshot:
 
